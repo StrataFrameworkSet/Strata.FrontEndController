@@ -542,10 +542,12 @@ docker run --rm --network host -e PROPERTIES_ENCRYPTION_KEY \
 
 - Java 23 (Amazon Corretto)
 - Node.js 20 or higher
-- Yarn package manager
+- Yarn 4.19.0 (committed under `.yarn/releases` and selected by `yarnPath` in `.yarnrc.yml`; a global Yarn 1 or Corepack hands off to it)
 - Gradle (via the included wrapper)
 
 ### Build Commands
+
+The TypeScript build uses Yarn 4 with Plug'n'Play. Each component is its own Yarn project: the root scripts create its `yarn.lock` and install it before running its scripts, and `build-init` refreshes the `strata.*` dist-tags with `yarn up -R "strata.*"`, which never rewrites `package.json`. Components publish with `npm pack` and `npm publish` to Yarn's registry (`npmRegistryServer` in `~/.yarnrc.yml`; `yarn run remote-registry-config` sets it to npmjs). Never use `yarn add`, `yarn upgrade` or plain `yarn up` on `strata.*` packages: they replace the dist-tags with version numbers.
 
 ```bash
 # Build and test all Java components (images are pushed only when BUILD_IMAGE_TAG is set)

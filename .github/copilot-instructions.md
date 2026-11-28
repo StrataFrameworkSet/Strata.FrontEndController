@@ -7,7 +7,7 @@ Strata.FrontEndController is a Spring Boot microservice that provides the front-
 ## Technology Stack
 
 - **Language**: Java 22 (Amazon Corretto), TypeScript
-- **Build**: Gradle (multi-project), Yarn (TypeScript components)
+- **Build**: Gradle (multi-project), Yarn 4.19.0 with Plug'n'Play (TypeScript components; each component is its own Yarn project)
 - **Framework**: Spring Boot 3.4, Spring 6.2
 - **Object Mapping**: ModelMapper 3.2
 - **Containerization**: Google Jib (OCI images)
@@ -31,7 +31,7 @@ Strata.FrontEndController/
 │   └── Strata.FrontEndController.TestSuite/      # Aggregated test suite
 ├── build.gradle                              # Root build with dependency versions
 ├── settings.gradle                           # Multi-project module declarations
-└── package.json                              # Root Yarn workspace for TypeScript builds
+└── package.json                              # Root Yarn project: orchestration scripts for the TypeScript builds
 ```
 
 ## Architecture

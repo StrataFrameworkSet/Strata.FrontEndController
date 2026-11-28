@@ -113,7 +113,7 @@ jobs:
         run: |
           yarn --version
           npm config set //registry.npmjs.org/:_authToken ${{secrets.NODE_AUTH_TOKEN}}
-          yarn config set registry https://registry.npmjs.org/
+          yarn config set -H npmRegistryServer https://registry.npmjs.org/
           yarn install
         env:
           NODE_AUTH_TOKEN: ${{secrets.NODE_AUTH_TOKEN}}
@@ -122,7 +122,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           npm config set //registry.npmjs.org/:_authToken ${{secrets.NODE_AUTH_TOKEN}}
-          yarn config set registry https://registry.npmjs.org/
+          yarn config set -H npmRegistryServer https://registry.npmjs.org/
           yarn run test
         env:
           NODE_AUTH_TOKEN: ${{secrets.NODE_AUTH_TOKEN}}
